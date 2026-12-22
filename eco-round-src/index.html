@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eco Round</title>
+<meta name="claude:search" content="Eco Round is a free, play-money Counter-Strike 2 case site. Open every CS2 weapon case and map collection with pretend coins, fight case battles against bots, play roulette, crash, mines, coinflip and a skin upgrader, and top up through a joke checkout that never charges anything. Sunlit sandstone and petrol blue look with stencil lettering. Also known as a CS2 case opening simulator or fake gambling site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600;700&display=swap">
+<style>
+/* Sunlit bomb-site: sandstone wall, petrol doors, one spray-paint orange. Fixed palette in both themes. */
+:root,:root[data-theme]{color-scheme:dark;--ground:#0f3d47;--deep:#0a2c34;--well:#0c333c;--panel:#17505c;--line:#2b6b78;--sand:#e9b872;--sun:#f7dcae;--ink:#0a2228;--text:#f8eedb;--mute:#aecbce;--hot:#ff6a3d;--a:#ff6a3d;--d:#5aa9ff}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--ground);color:var(--text);font:16px/1.5 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.st{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:20px}p{margin:0;max-width:68ch}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border:0;background:var(--hot);color:#1d0a02;font-weight:700;text-decoration:none;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px))}
+.btn:hover{background:#ff8259}.btn:active{transform:translateY(1px)}.btn:focus-visible{outline-offset:-5px;outline-color:var(--ink)}
+.btn.alt{background:var(--panel);color:var(--text)}.btn.alt:hover{background:#1e6271}.btn.alt:focus-visible{outline-color:var(--sun)}
+.btn.sand{background:var(--sand);color:var(--ink)}.btn.sand:hover{background:var(--sun)}
+.btn.ink{background:var(--ink);color:var(--sun)}.btn.ink:hover{background:#123740}.btn.ink:focus-visible{outline-color:var(--sun)}
+.btn:disabled{background:#335b64;color:#a9c3c6;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}.mute{color:var(--mute)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+main{flex:1;width:100%}.cn{white-space:nowrap}.coin{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}.num{font-variant-numeric:tabular-nums}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs">
+<linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="92"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#021318" stop-opacity=".5"/></linearGradient>
+<linearGradient id="boxsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#021318" stop-opacity=".35"/></linearGradient>
+</defs>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="13" r="10.5" fill="#a8671c"/><circle cx="12" cy="11.5" r="10.5" fill="#ffcf6b"/><circle cx="12" cy="11.5" r="7.8" fill="#e9a23b"/><path d="M8.5 7.5h7v2.4h-4.2v.9h3.6v2.2h-3.6v.9h4.2v2.4h-7z" fill="#5b3207"/></symbol>
+<symbol id="bomb" viewBox="0 0 48 48"><path d="M30 13q3-8 11-6" fill="none" stroke="#e9b872" stroke-width="3" stroke-linecap="round"/><path d="M41 2l1.5 3.5L46 7l-3.5 1.5L41 12l-1.500-3.500L36 7l3.500-1.500z" fill="#fff3c9"/><rect x="24" y="10" width="11" height="8" rx="2" transform="rotate(35 29 14)" fill="#46606a"/><circle cx="21" cy="29" r="15" fill="#0a2228"/><circle cx="16" cy="24" r="4.500" fill="#fff" opacity=".28"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/></symbol></svg>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--deep)}
+#top .bar{display:flex;align-items:center;gap:10px;height:62px}
+#logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:400 23px/1 "Saira Stencil One",Impact,sans-serif;margin-right:auto;white-space:nowrap;min-height:44px}
+#logo svg{width:32px;height:32px}
+#balchip{display:flex;align-items:center;gap:7px;height:44px;padding:0 14px;background:var(--well);font-weight:700;font-size:17px;text-decoration:none;border-radius:4px}
+#snd{width:44px;height:44px;border:0;background:none;padding:9px;border-radius:4px}#snd svg{width:26px;height:26px}#snd path.w{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+nav{border-top:1px solid #15454f}#addbtn{gap:5px}nav .scroll{padding-left:calc(max(16px,3vw) - 13px);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;min-height:46px;padding:0 13px;text-decoration:none;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav a:hover{color:var(--text)}nav a[aria-current]{color:var(--sun);border-color:var(--hot)}nav a:focus-visible{outline-offset:-4px}
+nav i{font-style:normal;background:var(--panel);color:var(--text);border-radius:9px;padding:0 7px;margin-left:7px;font-size:13px}
+#nav{width:100%}@media(max-width:560px){#top .bar{gap:6px;height:58px}#logo{font-size:19px}#logo svg{width:27px;height:27px}#balchip{padding:0 10px;font-size:16px}#addbtn{padding:8px 13px;font-size:15px}#addbtn span{display:none}#snd{width:40px;padding:7px}}
+</style>
+<header id="top"><div class="wrap bar">
+<a id="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9l6-6h20v20l-6 6H3z" fill="#e9b872"/><path d="M9 9h14v4.200h-8.500v1.200H21v3.600h-6.500v1.200H23V23H9z" fill="#0a2228"/></svg>Eco Round</a>
+<button id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><use href="#spk"/><path class="w" id="sndw" d="M16 9q3 3 0 6M18.500 6.500q5.500 5.500 0 11"/></svg></button>
+<a id="balchip" href="#add-coins" aria-label="Your coins"><svg class="coin"><use href="#coin"/></svg><span id="bal" class="num">5,000</span></a>
+<a class="btn" id="addbtn" href="#add-coins">Add<span>coins</span></a>
+</div><nav aria-label="Games"><div class="wrap scroll" id="nav">
+<a href="#cases">Cases</a><a href="#battles">Battles</a><a href="#roulette">Roulette</a><a href="#crash">Crash</a><a href="#mines">Mines</a><a href="#upgrader">Upgrader</a><a href="#coinflip">Coinflip</a><a href="#inventory">Inventory<i id="invn" class="num">3</i></a><a href="#profile">Profile</a>
+</div></nav></header>
+
+<main>
+<style>
+.hero{position:relative;background:#e9b872;color:var(--ink);overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;min-height:min(600px,72vh);display:flex;flex-direction:column;justify-content:center;padding-block:48px 90px}
+.hero h1{font-size:clamp(40px,5.600vw,72px);max-width:9.500em;color:#10363f}.hero p{max-width:34ch;margin:16px 0 24px;font-size:18px;font-weight:500}
+.hero small{display:block;margin-top:16px;font-size:14px;font-weight:500;max-width:44ch}
+@media(max-width:900px){.hero .wrap{min-height:0;padding-block:32px 8px}.hero>svg{position:static;display:block;height:clamp(270px,52vw,420px)}.hero h1{font-size:clamp(38px,10.500vw,60px)}.hero p{max-width:46ch}.shade{display:none}}
+</style>
+<section class="v" id="v-home">
+<div class="hero">
+<div class="wrap" style="z-index:1"><h1>Open CS2 cases with coins that aren't real</h1>
+<p>Every case and collection, real drop odds, zero dollars. Start with 5,000 coins and top up whenever you go broke.</p>
+<div class="row"><a class="btn ink" href="#cases">Pick a case</a><button class="btn" id="daily" type="button">Open today's free case</button></div>
+<small>Play money only. Nothing here can be bought, sold or cashed out.</small></div>
+<svg viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0bd"/><stop offset=".75" stop-color="#fbe6b8"/></linearGradient><linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f4a56"/><stop offset="1" stop-color="#1c6f7e"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd86f" stop-opacity=".75"/><stop offset="1" stop-color="#ffc545" stop-opacity="0"/></radialGradient><clipPath id="ac"><path d="M990 504V232a130 130 0 0 1 260 0V504z"/></clipPath></defs>
+<path d="M0 0H1440V600H0z" fill="#e9b872"/>
+<g fill="#dda75d"><path d="M760 66h70v30h-70zM772 98h58v28h-58zM660 330h64v30h-64zM726 362h72v28h-72zM1330 88h72v30h-72zM1372 120h68v28h-68zM600 440h78v30h-78z"/></g><g fill="#f2c98a"><path d="M832 66h40v30h-40zM720 98h50v28h-50zM660 362h64v28h-64zM1330 120h40v28h-40z"/></g>
+<path d="M0 600V504h1440v96z" fill="#c98d48"/><path d="M0 504h1440v9H0z" fill="#a9713a"/><g stroke="#b47a3a" stroke-width="3"><path d="M0 548h1440M700 513l-60 87M860 513l-30 87M1010 513l-6 87M1240 513l20 87M1390 513l50 87M520 513l-90 87M330 513l-120 87"/></g>
+<path d="M990 513h260l70 87H900z" fill="#f3cd8b"/>
+<path d="M958 504V232a162 162 0 0 1 324 0V504h-32V232a130 130 0 0 0-260 0V504z" fill="#f7dcae"/><g stroke="#d3a05c" stroke-width="3" fill="none"><path d="M958 300h32M958 366h32M958 432h32M1250 300h32M1250 366h32M1250 432h32M1007 117l24 24M1120 70v32M1233 117l-24 24M963 196l31 10M1277 196l-31 10"/></g>
+<g clip-path="url(#ac)"><path d="M980 90h280v420H980z" fill="url(#sky)"/><circle cx="1178" cy="196" r="30" fill="#fff3cf"/><path d="M980 380h60V262h12l8-22 8 22h12v118h40v-60q26-40 52 0v60h100v130H980z" fill="#efc88c"/><path d="M1052 280h16v24h-16zM1158 344h12v22h-12zM1200 398h20v26h-20zM1006 410h18v26h-18z" fill="#c98d48"/><path d="M980 440q70-30 140 0t150-6v80H980z" fill="#d9a35c"/><path d="M1222 470q6-70-4-120l7-1q12 60 6 121z" fill="#7a4d22"/><path d="M1220 352q-34-26-58 2 30-10 58-2-30 4-40 34 22-22 42-32 2 22 18 38 0-26-14-40 24-2 40 16-10-32-40-22 4-20 26-26-28-4-32 28z" fill="#1c6f7e"/></g>
+<path d="M990 236L904 250V556l86-52z" fill="url(#door)"/><path d="M1250 236l90 14v306l-90-52z" fill="#0f4a56"/><g stroke="#0a333c" stroke-width="4"><path d="M968 240v274M947 243v287M925 247v296M1272 240v278M1295 243v289M1318 247v299"/></g><g fill="#8fa9ad"><path d="M904 296l86-10v14l-86 12zM904 470l86-28v14l-86 32zM1250 286l90 10v16l-90-12zM1250 442l90 28v18l-90-32z"/></g>
+<g fill="#ff6a3d"><text x="742" y="300" font-family="Saira Stencil One,Impact,sans-serif" font-size="150">B</text><path d="M744 322h62v-16l34 28-34 28v-16h-62z"/></g><path d="M770 362v26M812 356v14" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/>
+<path d="M0 0h620L380 600H0z" fill="#0f3d47" opacity=".07" class="shade"/>
+<g><path d="M1330 600V470h130v130z" fill="#1c6f7e"/><path d="M1330 470h130v130M1330 535h130M1342 482l106 106" fill="none" stroke="#0a333c" stroke-width="8"/><path d="M1300 600v-64h70v64z" fill="#17505c"/><path d="M1304 540h62v56h-62zM1304 540l62 56" fill="none" stroke="#0a333c" stroke-width="6"/></g>
+<ellipse cx="1116" cy="578" rx="150" ry="14" fill="#6b431a" opacity=".45"/>
+<circle cx="1116" cy="420" r="170" fill="url(#glow)"/>
+<path d="M1010 470l14-62h184l14 62z" fill="#8c2f10"/><path d="M1020 466l12-50h168l12 50z" fill="#c24a22"/>
+<path d="M1000 478h232l-12-14H1012z" fill="#5a1c08"/><path d="M1000 478h232v88q0 10-10 10h-212q-10 0-10-10z" fill="#ff6a3d"/><path d="M1000 478h232v14H1000z" fill="#ff9670"/><path d="M1000 478h26v98h-16q-10 0-10-10zM1206 478h26v88q0 10-10 10h-16z" fill="#b83f19"/><path d="M1050 478h26v30h-26zM1156 478h26v30h-26z" fill="#c8d4d6"/><path d="M1056 486h14v14h-14zM1162 486h14v14h-14z" fill="#6d868c"/>
+<text x="1116" y="556" text-anchor="middle" font-family="Saira Stencil One,Impact,sans-serif" font-size="34" fill="#5a1c08">ECO</text>
+<g id="herogun" transform="translate(1010 322) rotate(-12 100 50) scale(.92)"></g>
+</svg></div>
+
+<style>
+.band{padding-block:clamp(36px,5vw,64px)}.head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.pack{position:relative;display:flex;flex-direction:column;text-decoration:none;text-align:center;background:var(--panel);padding:14px 12px 14px;border:0;color:var(--text);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.pack:hover{background:#1d5d6b}.pack:focus-visible{outline-offset:-5px}.pack svg.box{width:100%;max-width:190px;margin:0 auto 6px}.pack:hover svg.box{transform:translateY(-3px)}.pack svg.box{transition:transform .15s}
+.pack b{font-size:16px;line-height:1.250}.pack small{color:var(--mute);font-size:13px}.pack .pr{margin-top:auto;padding-top:8px;font-weight:700;color:var(--sun)}
+@media(max-width:560px){.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pack{padding:10px 8px 12px}.pack b{font-size:15px}}
+.sandband{background:var(--sand);color:var(--ink)}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.poster{display:flex;flex-direction:column;min-height:236px;padding:20px;text-decoration:none;color:var(--text);background:var(--ground);overflow:hidden;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.poster:nth-child(2),.poster:nth-child(6){background:var(--hot);color:#1d0a02}.poster:nth-child(4){background:var(--sun);color:var(--ink)}.poster:nth-child(3),.poster:nth-child(5){background:var(--deep)}
+.poster span{font-size:15px;line-height:1.400;margin-top:4px}.poster svg{width:100%;height:112px;margin-top:auto}.poster:focus-visible{outline-offset:-6px;outline-color:currentColor}
+@media(max-width:820px){.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{padding:14px;min-height:216px}.poster svg{height:88px}.poster span{font-size:14px}}
+.how{display:grid;grid-template-columns:1.100fr 1fr;gap:28px clamp(24px,5vw,72px);align-items:center}.how ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.odds li{display:grid;grid-template-columns:7.500em 1fr 4em;gap:10px;align-items:center}.odds i{display:block;height:16px;background:var(--r);min-width:3px}.odds b{text-align:right}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="wrap"><div class="head"><h2>Start with one of these</h2><a href="#cases">See all <span id="npacks">92</span> cases and collections</a></div><div class="packs" id="homepacks"></div></div></div>
+<div class="band sandband"><div class="wrap"><div class="head"><h2>Or lose it some other way</h2></div><div class="posters" id="posters"></div></div></div>
+<div class="band"><div class="wrap how"><div><h2>The odds are the real ones</h2><p style="margin:12px 0 18px">Weapon cases use the published CS drop rates. That means roughly one knife or pair of gloves in every 385 cases, which is easier to feel when the coins are free.</p><a class="btn alt" href="#profile">See what it would have cost you</a></div><ul class="odds" id="homeodds"></ul></div></div>
+</section>
+
+<style>
+.page{padding-block:28px 64px}.page>.head h1{margin-bottom:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.seg{display:inline-flex;background:var(--well);border-radius:4px;padding:3px}.seg button{border:0;background:none;min-height:42px;padding:0 16px;font-weight:600;border-radius:3px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+.in{min-height:48px;background:var(--well);border:1.500px solid var(--line);border-radius:4px;padding:0 14px;font-size:16px;width:100%}.in::placeholder{color:#8fb2b7}.tools .in{flex:1 1 220px}.tools select.in{flex:0 1 190px}
+.empty{padding:36px 20px;background:var(--well);text-align:center;border-radius:4px}.empty p{margin:6px auto 16px}
+</style>
+<section class="v page wrap" id="v-cases" hidden><div class="head"><div><h1>Cases</h1><p class="mute">Search by case or by skin. Type "Redline" to see what drops it.</p></div></div>
+<div class="tools"><div class="seg" role="group" aria-label="Type"><button type="button" data-kind="0" aria-pressed="true">Weapon cases</button><button type="button" data-kind="1" aria-pressed="false">Collections</button></div><input class="in" id="caseq" type="search" placeholder="Search cases or skins" aria-label="Search cases or skins" autocomplete="off"><select class="in" id="casesort" aria-label="Sort cases"><option value="new">Newest first</option><option value="lo">Cheapest first</option><option value="hi">Priciest first</option></select></div>
+<div class="packs" id="caselist"></div><p class="mute" id="casenone" hidden>No case or skin matches that. Check the spelling or try the weapon name.</p></section>
+
+<style>
+.stage{background:var(--deep);padding:16px;border-radius:6px;margin-bottom:16px}
+.open-top{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-bottom:16px}.open-top svg{width:100%}
+.reels{display:grid;gap:8px}.reel{position:relative;overflow:hidden;height:176px;background:var(--well);border-radius:4px}.reels.many .reel{height:122px}
+.strip{position:absolute;left:50%;top:8px;bottom:8px;display:flex;gap:8px;will-change:transform}.reel::after{content:"";position:absolute;z-index:2;left:calc(50% - 11px);bottom:0;border:11px solid transparent;border-bottom:13px solid var(--sun);border-top:0}
+.reel::before{content:"";position:absolute;z-index:2;left:calc(50% - 11px);top:0;border:11px solid transparent;border-top:13px solid var(--sun);border-bottom:0}
+.tile{--r:#888;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 10px 10px;border-radius:4px;overflow:hidden;background:#124550;background:radial-gradient(120% 90% at 50% 108%,color-mix(in srgb,var(--r) 62%,transparent),transparent 72%),#124550;box-shadow:inset 0 -4px 0 var(--r);text-align:left}
+.tile svg.gun{width:100%;margin:auto 0;flex:0 1 auto;max-height:96px}.tile small{font-size:13px;color:#cfe0e1;line-height:1.250;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile b{font-size:15px;line-height:1.250;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .tile{width:150px;flex:none}.reels.many .strip .tile{width:116px;padding:5px 8px 8px}.reels.many .strip .tile small{font-size:12px}.reels.many .strip .tile b{font-size:13px}.strip.done .tile:not(.win){opacity:.35}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.open-top{grid-template-columns:96px 1fr;gap:12px}.stage{padding:12px;margin-inline:-6px}.tile .two .btn{flex-basis:100%}}
+.tile .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-size:13px;margin-top:4px}.tile .btn{min-height:44px;padding:4px 10px;margin-top:8px;font-size:14px;white-space:nowrap}.tile .two{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tile .two .btn{flex:1 1 auto;margin:0;padding:4px 8px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.ctl label.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--hot)}
+.won{margin-top:14px}.won .tiles{grid-template-columns:repeat(auto-fit,minmax(158px,210px));justify-content:center}
+@media(max-width:560px){.won .tiles{grid-template-columns:repeat(auto-fit,minmax(138px,230px))}}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--sun)}
+details.pool{margin-bottom:16px;background:var(--well);border-radius:4px}details.pool summary{min-height:52px;padding:14px 16px;cursor:pointer;font-weight:600}details.pool[open]{padding-bottom:14px}details.pool .tiles{padding:0 14px}
+</style>
+<section class="v page wrap" id="v-open" hidden><a class="back" href="#cases">All cases</a>
+<div class="stage"><div class="open-top"><div id="oart"></div><div><h1 id="oname" style="font-size:clamp(26px,4vw,40px)"></h1><p class="mute" id="ometa"></p></div></div>
+<div class="reels" id="reels"></div>
+<div class="ctl"><div class="seg" role="group" aria-label="How many to open" id="ocount"><button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button></div><button class="btn" id="ogo" type="button"></button><label class="ck"><input type="checkbox" id="oquick">Quick open</label></div><div class="won" id="won" aria-live="polite"></div></div>
+<h2 style="margin:26px 0 12px">What's inside</h2><div id="ocontents"></div></section>
+
+<style>
+.bet label{display:block;font-weight:600;margin-bottom:6px}.betrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,52px);gap:6px}.betrow .in{font-weight:700;font-size:18px}.betrow button{border:0;background:var(--panel);border-radius:4px;font-weight:700;min-height:48px}.betrow button:hover{background:#1e6271}
+.game{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}.side{background:var(--deep);border-radius:6px;padding:18px;display:grid;gap:16px}.side .btn{width:100%}.side dl{margin:0;display:grid;gap:6px}.side dl div{display:flex;justify-content:space-between;gap:10px}.side dd{margin:0;font-weight:700}
+.board{background:var(--deep);border-radius:6px;padding:18px}@media(max-width:860px){.game{grid-template-columns:minmax(0,1fr)}.game .board{order:-1;padding:12px}.side{padding:14px}}
+.fine{font-size:14px;color:var(--mute)}
+.dots{display:flex;gap:6px;overflow:hidden;height:34px;align-items:center}.dots span{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--panel)}
+/* roulette */
+#rreel{height:104px}#rreel .strip{top:12px;bottom:12px;gap:6px}#rreel .strip span{width:76px;flex:none;border-radius:4px;display:grid;place-items:center;font:400 28px/1 "Saira Stencil One",Impact,sans-serif;color:#0a2228}
+.a{background:var(--a)}.d{background:var(--d)}.e{background:var(--sun)}
+.spots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.spots button{border:0;border-radius:4px;padding:14px 8px;color:#0a2228;font-weight:700;min-height:104px;display:grid;gap:2px;align-content:center;justify-items:center}.spots button.st{font-weight:400}.spots .st{font-size:24px}.spots button.hit{outline:4px solid #fff;outline-offset:-4px}.spots button.miss{opacity:.45}.spots small{font-size:14px;font-weight:600}
+</style>
+<section class="v page wrap" id="v-battles" hidden><div class="head"><div><h1>Case battles</h1><p class="mute">Everyone opens the same cases. The highest total takes every skin.</p></div></div>
+<style>
+.bset{display:grid;gap:14px}.chosen{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chosen>*{flex:none;width:122px}.chosen .pack{padding:8px 8px 10px;min-height:44px}.chosen .pack b{font-size:13px}.chosen .add{display:grid;place-content:center;gap:4px;font-weight:700;background:none;border:2px dashed var(--line);border-radius:4px;color:var(--sun);min-height:120px}
+.cols{display:grid;gap:8px}.col{background:var(--well);border-radius:4px;padding:10px;text-align:center;border:2px solid transparent}.col.wins{border-color:var(--sun);background:#195664}.col.lost{opacity:.6}.col h3{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.col .tot{font-weight:700;color:var(--sun)}
+.vreel{position:relative;height:118px;overflow:hidden;border-radius:4px;margin:8px 0;background:var(--deep)}.vstrip{position:absolute;top:50%;left:0;right:0;display:grid;gap:6px;will-change:transform}.vstrip .tile{height:106px;padding:5px 8px 8px}.vstrip .tile svg.gun{max-height:62px}.vstrip .tile b{font-size:13px}.vstrip .tile small{font-size:12px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px}.thumbs .tile{padding:4px 4px 6px}.thumbs .tile svg.gun{max-height:30px}
+@media(max-width:560px){.col{padding:6px}.cols{gap:5px}.col h3{font-size:15px}.vstrip .tile{padding:4px 5px 7px}.col .tot{font-size:14px}}
+</style>
+<div class="stage bset" id="bsetup"><div class="chosen" id="bchosen"></div><div class="row"><span style="font-weight:600">Bots to beat</span><div class="seg" role="group" aria-label="Bots to beat" id="bbots"><button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button></div></div><div class="row"><button class="btn" id="bgo" type="button">Start battle</button><button class="btn alt" id="bskip" type="button" hidden>Skip to the result</button><span class="fine" id="bfine"></span></div></div>
+<p id="bmsg" class="st" style="font-size:24px;margin:0 0 12px;min-height:26px" aria-live="polite"></p><div class="cols" id="bcols"></div></section>
+
+<section class="v page wrap" id="v-roulette" hidden><div class="head"><div><h1>Roulette</h1><p class="mute">Seven orange, seven blue, one sand. Back as many as you like.</p></div></div>
+<div class="game"><div class="side"><div class="bet" data-bet="rbet"></div><button class="btn" id="rgo" type="button">Spin</button><button class="btn alt" id="rclear" type="button">Clear bets</button><p class="fine">Tap a colour to put your bet on it. Returns 93.3% on average.</p></div>
+<div class="board"><div class="dots" id="rhist" aria-label="Last results"></div><div class="reel" id="rreel" style="margin-top:12px"><div class="strip" id="rstrip"></div></div>
+<div class="spots" id="spots"><button type="button" class="a" data-c="a"><span class="st">Attack</span><small>pays 2x</small><small class="num" data-s="a"></small></button><button type="button" class="e" data-c="e"><span class="st">Eco</span><small>pays 14x</small><small class="num" data-s="e"></small></button><button type="button" class="d" data-c="d"><span class="st">Defend</span><small>pays 2x</small><small class="num" data-s="d"></small></button></div><p id="rmsg" style="margin-top:14px;font-weight:600;min-height:24px" aria-live="polite">Put something on a colour, then spin.</p></div></div></section>
+
+<style>
+.device{background:linear-gradient(#d9a55e,#c08a45);border-radius:14px;padding:clamp(12px,2.500vw,26px);position:relative;box-shadow:inset 0 3px 0 #f3cd8b,inset 0 -5px 0 #8f5f28}
+.device::before,.device::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:#8f5f28}.device::before{left:8px}.device::after{right:8px}
+.lcd{position:relative;height:clamp(230px,38vw,350px);background:#0a2228;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 4px #06181d}.lcd svg{position:absolute;inset:0;width:100%;height:100%}
+.lcd output{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 clamp(56px,11vw,104px)/1 "Saira Stencil One",Impact,sans-serif;color:var(--sun)}.lcd output small{display:block;font:600 16px/1.400 Saira,sans-serif;color:var(--mute);margin-top:8px}
+.lcd.boom{background:#7a1f08}.lcd.boom output{color:#ffd9c9}.lcd.boom output small{color:#ffd9c9}.lcd.safe output{color:#ffcf6b}
+.wires{display:block;width:100%;height:54px}
+</style>
+<section class="v page wrap" id="v-crash" hidden><div class="head"><div><h1>Crash</h1><p class="mute">The number climbs until the bomb goes off. Cut the wire before it does.</p></div></div>
+<div class="game"><div class="side"><div class="bet" data-bet="cbet"></div><div class="bet"><label for="cauto">Cut automatically at (optional)</label><input class="in" id="cauto" inputmode="decimal" placeholder="2.00" autocomplete="off"></div><button class="btn" id="cgo" type="button">Plant the bomb</button><p class="fine">Any target returns 95% on average. About 6% of rounds blow at 1.00x.</p></div>
+<div class="board"><div class="dots" id="chist" aria-label="Last crash points" style="margin-bottom:12px"></div><div class="device"><div class="lcd" id="lcd"><svg id="cgraph" aria-hidden="true"><path id="carea" fill="#ff6a3d" opacity=".22"/><path id="cline" fill="none" stroke="#ff6a3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><output id="cout" aria-live="off">1.00x<small>Waiting for a bet</small></output></div>
+<svg class="wires" viewBox="0 0 600 54" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="7"><path d="M120 0q0 30 90 30t80 24" stroke="#d6452a"/><path d="M300 0q-10 26 6 54" stroke="#ffd76a"/><path d="M480 0q0 34-90 30t-70 24" stroke="#1c6f7e"/></g></svg><button class="btn ink" id="ccut" type="button" disabled style="width:100%;min-height:60px;font-size:18px">Cut the wire</button></div></div></div></section>
+
+<style>
+.slabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.200vw,10px);max-width:560px;margin:0 auto}.slabs button{aspect-ratio:1;border:0;border-radius:6px;background:linear-gradient(#f0c684,#dba258);box-shadow:inset 0 3px 0 #f9e1b7,inset 0 -5px 0 #a9713a;padding:0;display:grid;place-items:center}
+.slabs button:not(:disabled):hover{background:linear-gradient(#f8d59b,#e4ae66)}.slabs button.ok{background:var(--panel);box-shadow:inset 0 4px 0 #0c333c}.slabs button.bad{background:var(--hot);box-shadow:inset 0 4px 0 #b83f19}.slabs button.dim{opacity:.55}.slabs svg{width:62%;height:62%}.slabs button:disabled{cursor:default}
+</style>
+<section class="v page wrap" id="v-mines" hidden><div class="head"><div><h1>Mines</h1><p class="mute">Every safe slab raises the payout. One mine ends it.</p></div></div>
+<div class="game"><div class="side"><div class="bet" data-bet="mbet"></div><div class="bet"><label for="mcount">Mines on the board</label><select class="in" id="mcount"></select></div><button class="btn" id="mgo" type="button">Start</button><button class="btn alt" id="mrand" type="button" disabled>Pick a slab for me</button><dl><div><dt>Next slab pays</dt><dd class="num" id="mnext"></dd></div><div><dt>Chance it's safe</dt><dd class="num" id="msafe"></dd></div></dl><p class="fine">Returns 96% on average, whenever you stop.</p></div>
+<div class="board"><p id="mmsg" class="st" style="font-size:24px;text-align:center;margin:0 auto 14px;min-height:26px" aria-live="polite">Set a bet and start</p><div class="slabs" id="slabs"></div></div></div></section>
+
+<style>
+.upg{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:16px;align-items:start}.dial{text-align:center;background:var(--deep);border-radius:6px;padding:18px}.dial svg{width:100%;max-width:250px;display:block;margin:0 auto}.pick{background:var(--deep);border-radius:6px;padding:16px}.pick .tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));max-height:460px;overflow-y:auto;padding:3px}
+.pick button.tile{border:0;color:inherit;font:inherit;min-height:132px}.pick .tile[aria-pressed=true]{outline:3px solid var(--sun);outline-offset:-3px}.pick .tile:focus-visible{outline-offset:-3px}.pick h2{font-size:22px;margin-bottom:10px}
+.mults{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mults button{flex:1;min-width:52px;min-height:44px;border:0;border-radius:4px;background:var(--panel);font-weight:700}.mults button:hover{background:#1e6271}
+@media(max-width:980px){.upg{grid-template-columns:repeat(2,minmax(0,1fr))}.dial{grid-column:1/-1;order:-1}}@media(max-width:620px){.upg{grid-template-columns:minmax(0,1fr)}.pick .tiles{grid-template-columns:repeat(2,minmax(0,1fr));max-height:330px}.dial svg{max-width:200px}}
+</style>
+<section class="v page wrap" id="v-upgrader" hidden><div class="head"><div><h1>Upgrader</h1><p class="mute">Risk skins you own for a better one. Miss and they're gone.</p></div></div>
+<div class="upg"><div class="pick"><h2>You put in</h2><div class="tiles" id="uown"></div></div>
+<div class="dial"><svg viewBox="0 0 200 200" role="img" aria-label="Chance dial"><circle cx="100" cy="100" r="80" fill="none" stroke="#17505c" stroke-width="20"/><circle id="uarc" cx="100" cy="100" r="80" fill="none" stroke="#ffcf6b" stroke-width="20" transform="rotate(-90 100 100)" stroke-dasharray="0 503"/><g id="uneedle"><path d="M100 6l9 24H91z" fill="#ff6a3d" stroke="#0a2c34" stroke-width="3"/></g><text id="upct" x="100" y="106" text-anchor="middle" font-family="Saira Stencil One,Impact,sans-serif" font-size="34" fill="#f8eedb">0%</text><text id="usub" x="100" y="128" text-anchor="middle" font-family="Saira,sans-serif" font-size="13" font-weight="600" fill="#aecbce">chance</text></svg><p id="umsg" style="min-height:48px;margin:10px auto;font-weight:600" aria-live="polite"></p><button class="btn" id="ugo" type="button" style="width:100%">Upgrade</button><p class="fine" style="margin-top:12px">Lands in the gold, you win. Returns 92% on average, 80% chance at most.</p></div>
+<div class="pick"><h2>You're going for</h2><div class="mults" id="umults"><button type="button" data-m="1.5">1.5x</button><button type="button" data-m="2">2x</button><button type="button" data-m="5">5x</button><button type="button" data-m="10">10x</button><button type="button" data-m="50">50x</button></div><input class="in" id="uq" type="search" placeholder="Search any skin" aria-label="Search any skin" autocomplete="off" style="margin-bottom:10px"><div class="tiles" id="utar"></div></div></div></section>
+
+<style>
+.flip{display:grid;place-items:center;height:clamp(250px,40vw,340px);perspective:900px}.disc{position:relative;width:200px;height:200px;transform-style:preserve-3d}.disc svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.disc svg+svg{transform:rotateX(180deg)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sides button{border:3px solid transparent;border-radius:4px;min-height:58px;color:#0a2228;font-size:20px}.sides button[aria-pressed=false]{opacity:.5}.sides button[aria-pressed=true]{border-color:#fff}
+</style>
+<section class="v page wrap" id="v-coinflip" hidden><div class="head"><div><h1>Coinflip</h1><p class="mute">You against Bot Gary. Pick a side.</p></div></div>
+<div class="game"><div class="side"><div class="sides" role="group" aria-label="Your side" id="fsides"><button type="button" class="st a" data-c="a" aria-pressed="true">Attack</button><button type="button" class="st d" data-c="d" aria-pressed="false">Defend</button></div><div class="bet" data-bet="fbet"></div><button class="btn" id="fgo" type="button">Flip</button><p class="fine">Winner gets 1.95x. Returns 97.5% on average.</p></div>
+<div class="board"><div class="dots" id="fhist" aria-label="Last flips"></div><div class="flip"><div class="disc" id="disc">
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#b83f19"/><circle cx="100" cy="100" r="88" fill="#ff6a3d"/><circle cx="100" cy="100" r="74" fill="none" stroke="#ffb59b" stroke-width="3" stroke-dasharray="3 8"/><path d="M100 44l44 52h-26v56H82V96H56z" fill="#5a1c08"/><path d="M94 96h12v56H94z" fill="#ff6a3d"/></svg>
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#2a6cb3"/><circle cx="100" cy="100" r="88" fill="#5aa9ff"/><circle cx="100" cy="100" r="74" fill="none" stroke="#c5e1ff" stroke-width="3" stroke-dasharray="3 8"/><path d="M100 46l44 14v38q0 38-44 56-44-18-44-56V60z" fill="#0f2f55"/><path d="M94 60h12v82H94z" fill="#5aa9ff"/></svg></div></div>
+<p id="fmsg" class="st" style="font-size:26px;text-align:center;margin:0 auto;min-height:30px" aria-live="polite">Pick a side and flip</p></div></div></section>
+
+<section class="v page wrap" id="v-inventory" hidden><div class="head"><div><h1>Inventory</h1><p class="mute" id="isum"></p></div><button class="btn sand" id="isell" type="button">Sell everything</button></div>
+<div class="tools"><input class="in" id="iq" type="search" placeholder="Search your skins" aria-label="Search your skins" autocomplete="off"><select class="in" id="isort" aria-label="Sort skins"><option value="new">Newest first</option><option value="hi">Most valuable</option><option value="lo">Least valuable</option></select></div>
+<div class="tiles" id="ilist"></div><div style="text-align:center;margin-top:18px"><button class="btn alt" id="imore" type="button" hidden>Show more</button></div></section>
+
+<style>
+.till{display:grid;grid-template-columns:minmax(0,1.350fr) minmax(0,1fr);gap:20px;align-items:start}.till h2{font-size:22px;margin:0 0 12px}.till section+section{margin-top:28px}
+.coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.opt{position:relative;display:block;cursor:pointer}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.opt>span{display:grid;gap:2px;justify-items:center;text-align:center;background:var(--panel);border:3px solid transparent;border-radius:6px;padding:12px 8px;height:100%}.opt:hover>span{background:#1d5d6b}.opt input:checked+span{border-color:var(--hot);background:var(--well)}.opt input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}.opt b{font-size:19px}.opt svg{height:58px;width:100%}
+.opt em{font-style:normal;font-size:13px;color:var(--sun)}
+.pays{display:grid;gap:8px}.pays .opt>span{grid-template-columns:46px 1fr;justify-items:start;text-align:left;align-items:center;column-gap:14px;padding:12px 14px}.pays .opt svg{height:32px;grid-row:span 2}.pays .opt b{font-size:16px;line-height:1.250}.pays .opt small{font-size:14px;color:var(--mute);line-height:1.300}
+.bill{background:var(--sand);color:var(--ink);padding:22px;border-radius:6px;position:sticky;top:126px}.bill dl{margin:0;display:grid;gap:8px}.bill dl div{display:flex;justify-content:space-between;gap:12px}.bill dd{margin:0;font-weight:700;text-align:right}.bill .big{font-size:20px;border-top:2px dashed #a9713a;padding-top:12px;margin-top:4px}.bill .real{background:var(--ink);color:var(--sun);padding:10px 12px;border-radius:4px;font-weight:700}
+.bill .in{background:#f7dcae;border-color:#a9713a;color:var(--ink)}.bill .in::placeholder{color:#7a5a2e}.promo{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0 4px}.bill .btn{width:100%}.promo .btn{width:auto}
+.card{position:relative;aspect-ratio:1.620;max-width:330px;margin:0 auto 18px;border-radius:14px;background:linear-gradient(130deg,#17505c,#0a2c34);color:var(--sun);padding:18px 20px;display:flex;flex-direction:column;overflow:hidden}.card::after{content:"";position:absolute;right:-60px;bottom:-90px;width:230px;height:230px;border-radius:50%;background:var(--hot);opacity:.9}.card>*{position:relative;z-index:1}.card .st{font-size:21px}.card i{width:42px;height:30px;border-radius:5px;background:linear-gradient(#ffdf96,#d79c3e);margin:auto 0 8px}.card .no{font-size:clamp(17px,2vw,20px);font-weight:600;white-space:nowrap}.card .nm{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.card .nm span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.iou{background:#f7efdc;color:#10363f;border-radius:3px;transform:rotate(-1.500deg)}.card.iou::after,.card.sofa::after{display:none}.card.iou p{font-size:17px;margin-top:10px;line-height:1.350}.card.sofa{background:none;padding:0;color:var(--ink);aspect-ratio:auto}
+.steps{display:grid;gap:12px;margin:8px 0}.steps div{display:flex;align-items:center;gap:12px;opacity:.45;font-weight:600}.steps div.on,.steps div.ok{opacity:1}.steps i{width:24px;height:24px;flex:none;border-radius:50%;border:3px solid var(--ink)}.steps .on i{border-right-color:transparent;animation:rot .7s linear infinite}.steps .ok i{background:var(--ink)}@keyframes rot{to{transform:rotate(1turn)}}
+.stub{position:static;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;border-radius:0;padding-bottom:34px;max-width:460px;margin:0 auto}
+@media(max-width:860px){.till{grid-template-columns:minmax(0,1fr)}.bill{position:static}}@media(max-width:420px){.opt b{font-size:17px}.coins{gap:8px}.opt>span{padding:10px 4px}}
+</style>
+<section class="v page wrap" id="v-add-coins" hidden><div class="head"><div><h1>Add coins</h1><p class="mute">A pretend checkout. It never asks for a card number and never charges anything.</p></div></div>
+<div class="till" id="till"><div><section><h2>How many?</h2><div class="coins" id="cpacks" role="radiogroup" aria-label="Coin packs"></div><div id="customwrap" hidden style="margin-top:12px"><label for="custom" style="font-weight:600">Coins you want, up to 1,000,000</label><input class="in" id="custom" inputmode="numeric" value="25000" autocomplete="off" style="margin-top:6px"></div></section>
+<section><h2>How are you not paying?</h2><div class="pays" id="pays" role="radiogroup" aria-label="Pretend payment method"></div></section></div>
+<div class="bill"><div id="paycard"></div><dl><div><dt id="bl1"></dt><dd class="num" id="bl1v"></dd></div><div id="blbonus" hidden><dt id="bl2"></dt><dd class="num" id="bl2v"></dd></div><div><dt>You get</dt><dd class="num" id="blget"></dd></div><div class="big"><dt>Pretend total</dt><dd class="num" id="bltot"></dd></div><div class="real"><dt>Real money charged</dt><dd class="num">$0.00</dd></div></dl>
+<form class="promo" id="promof"><input class="in" id="promo" placeholder="Promo code" aria-label="Promo code" autocomplete="off" autocapitalize="characters"><button class="btn ink" type="submit">Apply</button></form><p id="promomsg" style="font-size:14px;min-height:21px" aria-live="polite">Try FULLBUY for 50% more coins.</p><button class="btn" id="pay" type="button" style="margin-top:10px;min-height:56px;font-size:18px"></button></div></div>
+<div class="bill stub" id="receipt" hidden tabindex="-1"></div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 28px}.cards div{background:var(--well);border-radius:4px;padding:14px 16px}.cards b{display:block;font-size:24px;line-height:1.200}.cards small{font-size:14px;color:var(--mute)}@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.verdict{background:var(--sand);color:var(--ink);border-radius:6px;padding:clamp(18px,3vw,32px);margin-top:18px}.verdict .st{font-size:clamp(28px,5vw,48px);line-height:1.050}.verdict p+p{margin-top:8px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1b525e}th{font-size:14px;color:var(--mute);font-weight:600}td:nth-child(n+3),th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.up{color:#ffcf6b;font-weight:700}@media(max-width:600px){table{font-size:14px}th,td{padding:9px 5px}}
+</style>
+<section class="v page wrap" id="v-profile" hidden><div class="head"><h1>Profile</h1></div><div style="max-width:380px"><label for="pname" style="font-weight:600">Name on your pretend card</label><input class="in" id="pname" maxlength="18" autocomplete="off" style="margin-top:6px"></div>
+<div class="verdict"><p style="font-weight:600">If 100 coins were a dollar</p><p class="st" id="pverdict"></p><p id="pverdict2"></p></div><div class="cards" id="pstats"></div>
+<h2 style="margin-bottom:10px">Last results</h2><div id="phist"></div><div style="margin-top:28px"><button class="btn alt" id="reset" type="button">Start over</button></div></section>
+</main>
+
+<style>
+footer{background:var(--deep);padding-block:28px 40px;font-size:14px;color:var(--mute)}footer .wrap{display:grid;gap:8px}
+dialog{border:0;border-radius:8px;background:var(--ground);color:var(--text);padding:20px;width:min(720px,calc(100vw - 24px));max-height:86vh}dialog::backdrop{background:#04171ccc}dialog .packs{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));margin-top:12px}dialog .pack b{font-size:14px}
+#toasts{position:fixed;left:50%;top:118px;transform:translateX(-50%);z-index:50;display:grid;gap:8px;width:min(440px,calc(100vw - 24px))}.toast{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--sun);color:var(--ink);font-weight:600;padding:8px 8px 8px 16px;border-radius:5px;min-height:52px}.toast button,.toast a{flex:none;border:0;background:var(--ink);color:var(--sun);min-height:44px;padding:0 16px;border-radius:4px;font-weight:700;display:grid;place-items:center;text-decoration:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+</style>
+<footer><div class="wrap"><p>Eco Round is a toy. Coins have no value and can't be bought, sold or withdrawn. Skin prices are made up for the game.</p><p>A fan-made page with no link to Valve or Counter-Strike. Skin and case names belong to their owners, and the weapon drawings here are original. Item list from the open CSGO-API project.</p><p>Real gambling sites run on the same maths, except the losses are yours.</p></div></footer>
+<div id="toasts" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="pick" aria-labelledby="pickh"><div class="row" style="justify-content:space-between"><h2 id="pickh" style="font-size:24px">Add cases</h2><button class="btn" id="pickdone" type="button">Done</button></div><input class="in" id="pickq" type="search" placeholder="Search cases" aria-label="Search cases" autocomplete="off" style="margin-top:14px"><div class="packs" id="picklist"></div></dialog>
+<dialog id="ask" aria-labelledby="askh" style="max-width:420px"><h2 id="askh" style="font-size:24px"></h2><p id="askp" style="margin:10px 0 18px"></p><div class="row"><button class="btn" id="askyes" type="button"></button><button class="btn alt" id="askno" type="button">Cancel</button></div></dialog>
+
+<script>
+/* Catalog: [weapon, category, "finish|grade|style|min float|max float|StatTrak|phase;..."] */
+/*DATA*/
+</script>
+<script>
+/*ART*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>
