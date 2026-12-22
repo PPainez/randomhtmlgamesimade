@@ -85,12 +85,15 @@ const mix=(h,to,k)=>{const a=parseInt(h.slice(1),16),b=parseInt(to.slice(1),16);
 const gunIn=i=>{const s=SK[i],g=G[s.w],v=Math.floor(hash(s.k+'v')*3);return`<g stroke="#07222a" stroke-width="1.600" stroke-linejoin="round"><path d="${g.m}" fill="#93a9af"/><path d="${g.s}" fill="url(#p${s.s}${s.r}${v})"/><path d="${g.g}" fill="#2c4450"/>${g.t?`<path d="${g.t}" fill="#54707a"/>`:''}</g><path d="${g.m+g.s+g.g+g.t}" fill="url(#sheen)"/><path d="${g.l}" fill="none" stroke="#07222a" stroke-width="2.200" stroke-linecap="round"/>`};
 const gun=i=>`<svg class="gun" viewBox="0 0 240 100" aria-hidden="true">${gunIn(i)}</svg>`;
 /* Official pictures come from Steam's own servers. If they can't load, the drawings step in. */
-let photo=typeof PICS!=='undefined'&&PICS.length===SK.length&&navigator.onLine!==false,seenOne=false,misses=0;
-const full=h=>'https://community.akamai.steamstatic.com/economy/image/'+(h[0]==='~'?PRE+h.slice(1):h),src=(i,z)=>full(PICS[i])+(z?'/512fx384f':'/256fx192f');
+const hasPics=typeof PICS!=='undefined'&&PICS.length===SK.length,HOSTS=['community.akamai.steamstatic.com','community.fastly.steamstatic.com','community.steamstatic.com','steamcommunity-a.akamaihd.net'];let photo=hasPics,host=0;
+const full=h=>`https://${HOSTS[host]}/economy/image/`+(h[0]==='~'?PRE+h.slice(1):h),src=(i,z)=>full(PICS[i])+(z?'/512fx384f':'/256fx192f');
 const pic=(i,o={})=>`<span class="pic">${photo?`<img src="${src(i,o.big)}" data-i="${i}" alt="" decoding="async" draggable="false"${o.lazy?' loading="lazy"':''}>`:gun(i)}</span>`;
-const nophoto=()=>{photo=false;renderAll()};
-addEventListener('load',e=>{if(e.target.tagName==='IMG')seenOne=true},true);
-addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG')return;if(!seenOne&&++misses>2&&photo){nophoto();return}if(g.dataset.i)g.parentNode.innerHTML=gun(+g.dataset.i);else if(g.dataset.c&&SLUG[g.dataset.c])g.closest('.art').outerHTML=art(SLUG[g.dataset.c],true)},true);
+/* Ask every Steam picture server for one tiny image and use the first in the list that answers. */
+const tryHost=n=>new Promise((ok,no)=>{const m=new Image,k=setTimeout(no,9000);m.onload=()=>{clearTimeout(k);ok(n)};m.onerror=()=>{clearTimeout(k);no()};m.src=`https://${HOSTS[n]}/economy/image/${PICS[0][0]==='~'?PRE+PICS[0].slice(1):PICS[0]}/62fx62f?${Date.now()}`});
+const findPhotos=async()=>{if(!hasPics){$('#nopics').hidden=false;return}const b=$('#picretry');b.disabled=true;b.textContent='Trying';let n=-1;try{n=await tryHost(host).catch(()=>Promise.any(HOSTS.map((_,k)=>tryHost(k))))}catch(e){}
+ const was=photo,old=host;photo=n>=0;if(photo)host=n;$('#nopics').hidden=photo;b.disabled=false;b.textContent='Try again';if(photo!==was||host!==old)renderAll()};
+addEventListener('online',()=>{if(!photo)findPhotos()});
+addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG')return;if(g.dataset.i)g.parentNode.innerHTML=gun(+g.dataset.i);else if(g.dataset.c&&SLUG[g.dataset.c])g.closest('.art').outerHTML=art(SLUG[g.dataset.c],true)},true);
 const ready=(L,ms)=>photo?Promise.race([Promise.all([...new Set(L)].map(i=>{const m=new Image;m.src=src(i);return m.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,ms))]):Promise.resolve();
 /* Lid art, one small drawing per theme. a and b are the case's two colors. */
 const FL='M33 84c4-18 14-24 14-40 9 8 9 18 15 24 2-16 13-24 12-42 13 10 12 28 20 36 4-12 11-18 10-34 12 10 13 26 20 34 3-14 12-20 12-36 12 10 12 24 19 33 2-10 8-14 10-24 8 12 6 30 10 49z',CR='M33 84l11-36 9 18 10-38 13 34 8-14 10 26 11-46 13 40 9-20 10 26 12-34 9 26 8-14 11 32z';
@@ -375,7 +378,8 @@ const tellSnd=()=>{$('#snd').setAttribute('aria-pressed',String(S.snd));$('#snd 
 const setup=()=>{shown=avail();$('#bal').textContent=fmt(shown);bal();for(const id of['rbet','cbet','mbet','fbet'])$('#'+id).value=S.bets[id]||1;$('#cauto').value=S.bets.cauto;$('#mcount').value=S.bets.mcount;tellSnd();drawL();$('#mmsg').textContent=S.mn?(S.mn.open.length?'Your round is still running':'Pick a tile'):'Set a bet and start';$('#won').innerHTML='';$('#bcols').innerHTML='';$('#bmsg').textContent=''};
 $('#snd').onclick=$('#snd2').onclick=()=>{S.snd=!S.snd;tellSnd();save();snd('ok')};
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
-let up=false;const start=d=>{if(up)return;up=true;let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){}S=load(s);for(const p of[...themed,...packs])paint(p);paint({slug:'free',c1:'#2fe0b5',c2:'#b34bff'});restock();feed=Array.from({length:14},botRoll);drawGames();drawFeed();const back=S.back;delete S.back;setup();route();save();if(back)toast('Your last crash round was cut off, so the bet is back.')};
+let up=false;const start=d=>{if(up)return;up=true;let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){}S=load(s);for(const p of[...themed,...packs])paint(p);paint({slug:'free',c1:'#2fe0b5',c2:'#b34bff'});restock();feed=Array.from({length:14},botRoll);drawGames();drawFeed();const back=S.back;delete S.back;setup();route();save();findPhotos();if(back)toast('Your last crash round was cut off, so the bet is back.')};
+$('#picretry').onclick=findPhotos;if(!hasPics){$('#picwhy').textContent="This web copy can't load Steam's skin photos, so it shows drawings. The eco-round.html file on GitHub shows the real ones.";$('#picretry').hidden=true}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:pack()}));hot?.ready?hot.ready(start):start(hot?.data??{});
-if(/[?&]test\b/.test(location.search))window.T={SK,packs,themed,get randoms(){return randoms},get every(){return every},makeRandom,M0,levelOf,get photo(){return photo},roll,val,KEY,get S(){return S},mm,TV,wearFrom,rint,rnd,avail,bal};
+if(/[?&]test\b/.test(location.search))window.T={SK,packs,themed,get randoms(){return randoms},get every(){return every},makeRandom,M0,levelOf,get photo(){return photo},get host(){return HOSTS[host]},roll,val,KEY,get S(){return S},mm,TV,wearFrom,rint,rnd,avail,bal};
 }
